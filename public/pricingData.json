@@ -46,23 +46,5 @@
     ],
     "buttonText": "Choose Pro",
     "popular": true
-  },
-  {
-    "id": 4,
-    "plan": "Enterprise",
-    "price": 99,
-    "billing": "month",
-    "description": "Advanced features for large organizations.",
-    "features": [
-      "Unlimited Projects",
-      "1 TB Storage",
-      "Dedicated Account Manager",
-      "24/7 Phone Support",
-      "Advanced Security",
-      "API Access",
-      "Custom Integrations"
-    ],
-    "buttonText": "Contact Sales",
-    "popular": false
   }
 ]
