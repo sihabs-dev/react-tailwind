@@ -6,7 +6,10 @@ import "./App.css";
 import { Camera, Heading2, Menu, X } from "lucide-react";
 import navItems from "./components/navItems.js";
 import Li from "./components/list.jsx";
-import PricingData from "./components/pricing/pricingData.jsx"
+import PricingData from "./components/pricing/pricingData.jsx";
+import FirstChart from "./components/recharts/linecharts.jsx";
+import axios from "axios";
+import Chart from "./components/axios/chart.jsx";
 
 function App() {
   const [open, setOpen] = useState(false);
@@ -15,6 +18,8 @@ function App() {
     setOpen(!open);
   };
   const pricingPromise = fetch("/pricingData.json").then((res) => res.json());
+  const studentMarksPromise = axios.get('studentMarks.json');
+
   return (
     <>
       <header className="flex justify-between items-center bg-gray-300 p-2.5">
@@ -37,6 +42,10 @@ function App() {
       </header>
       <Suspense fallback={<h2>card is loading...</h2>}>
         <PricingData pricingPromise={pricingPromise}></PricingData>
+      </Suspense>
+      <FirstChart />
+      <Suspense fallback={<span>axios is coming...</span>}>
+        <Chart studentMarksPromise={studentMarksPromise}></Chart>
       </Suspense>
     </>
   );
